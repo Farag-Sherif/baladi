@@ -117,7 +117,7 @@ const PACKS: Record<WorldMode, PackData> = {
     subtitleEn: 'Real Chicken · 22% Protein · Renal Care',
     descAr: 'تركيبة غذائية متوازنة ومصممة خصيصاً لمناعة وصحة قطط مصر. دجاج حقيقي غني بالتورين والأوميجا وبدون أي مكسبات طعم صناعية.',
     descEn: 'Veterinary formula designed for the health and vitality of Egyptian cats. Real chicken, rich in taurine & omega, zero artificial flavors.',
-    image: '/brand/hero-pets.png',
+    image: '/brand/hero-cat.png',
     accentColor: '#E84249', // baladi-red for cats
     glowColor: 'rgba(232, 66, 73, 0.45)',
     link: '/cats',
@@ -138,7 +138,7 @@ const PACKS: Record<WorldMode, PackData> = {
     subtitleEn: 'High Energy · Strong Bones · Easy Digest',
     descAr: 'وجبة متكاملة لكلاب الشارع والبيوت في مصر. غنية بالكالسيوم، الفوسفور، والبروتينات لبناء عضلات قوية ومناعة حديدية ضد الأمراض.',
     descEn: 'Complete daily meal for Egyptian dogs. Packed with calcium, phosphorus, and essential proteins for strong bones and unbreakable immunity.',
-    image: '/brand/hero-pets.png',
+    image: '/brand/hero-dog.png',
     accentColor: '#1E996C', // baladi-green for dogs
     glowColor: 'rgba(30, 153, 108, 0.45)',
     link: '/dogs',
@@ -438,7 +438,7 @@ export default function Baladi3DHero() {
             <div className="relative flex h-[460px] sm:h-[520px] md:h-[580px] w-full max-w-[580px] items-center justify-center select-none">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key="hero-pets"
+                  key={`pouch-${mode}`}
                   initial={{ opacity: 0, scale: 0.94, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -446,7 +446,7 @@ export default function Baladi3DHero() {
                   className="relative flex h-full w-full items-center justify-center"
                 >
                   <img
-                    src="/brand/hero-pets.png"
+                    src={activePack.image}
                     alt={isRtl ? activePack.nameAr : activePack.nameEn}
                     className="max-h-[420px] sm:max-h-[480px] md:max-h-[530px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(35,37,79,0.20)] select-none transition-transform duration-300 hover:scale-[1.02]"
                     draggable={false}
