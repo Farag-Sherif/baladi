@@ -9,7 +9,6 @@ import {
   ArrowRight,
   ArrowLeft,
   Star,
-  Flame,
   Award,
 } from 'lucide-react';
 import { useLang } from '../../lib/lang';
@@ -47,6 +46,45 @@ interface PackData {
   }[];
 }
 
+const HERO_BADGES: PackData['badges'] = [
+  {
+    icon: Award,
+    titleAr: 'جودة بمعايير عالمية',
+    titleEn: 'International Quality Standards',
+    subAr: 'اهتمام بالجودة في كل منتج نقدمه.',
+    subEn: 'Quality at the heart of every product.',
+    posClass: 'top-4 -start-2 md:-start-8',
+    depthZ: 95,
+  },
+  {
+    icon: Sparkles,
+    titleAr: 'مواصفات غذائية قياسية',
+    titleEn: 'Established Nutritional Standards',
+    subAr: 'تغذية مصممة لتلبية احتياجات القطط والكلاب.',
+    subEn: 'Nutrition designed to meet the needs of cats and dogs.',
+    posClass: 'top-16 -end-2 md:-end-8',
+    depthZ: 115,
+  },
+  {
+    icon: ShieldCheck,
+    titleAr: 'جودة بسعر مناسب',
+    titleEn: 'Quality at the Right Price',
+    subAr: 'قيمة حقيقية تجمع بين الجودة والسعر.',
+    subEn: 'Real value through the balance of quality and affordability.',
+    posClass: 'bottom-20 -start-2 md:-start-6',
+    depthZ: 85,
+  },
+  {
+    icon: Truck,
+    titleAr: 'شحن لجميع المحافظات',
+    titleEn: 'Nationwide Delivery',
+    subAr: 'توصيل طلباتك لحد باب بيتك.',
+    subEn: 'Your order delivered straight to your doorstep.',
+    posClass: 'bottom-6 -end-2 md:-end-6',
+    depthZ: 110,
+  },
+];
+
 const PACKS: Record<WorldMode, PackData> = {
   both: {
     mode: 'both',
@@ -58,7 +96,7 @@ const PACKS: Record<WorldMode, PackData> = {
     subtitleEn: 'Quality First. Better Nutrition, Every Day.',
     descAr: 'في بلدي، نواصل دعم الحيوانات الأليفة من خلال تقديم منتجات عالية الجودة، وفق معايير عالمية ومواصفات غذائية قياسية، وبأسعار مناسبة، لنساهم في توفير تغذية أفضل لهم كل يوم.',
     descEn: 'At Baladi, we remain committed to supporting pets through high-quality products that meet international standards and established nutritional specifications, at accessible prices, contributing to better everyday nutrition.',
-    image: '/brand/pouch-duo.png',
+    image: '/brand/hero-pets.png',
     accentColor: '#FBBB21', // baladi-yellow
     glowColor: 'rgba(251, 187, 33, 0.45)',
     link: '/cats',
@@ -67,44 +105,7 @@ const PACKS: Record<WorldMode, PackData> = {
       { labelAr: 'صنع في مصر', labelEn: 'Made in Egypt', valueAr: 'بفخر', valueEn: 'Proudly' },
       { labelAr: 'مكسبات صناعية', labelEn: 'Artificial Additives', valueAr: '٠٪', valueEn: '0%' },
     ],
-    badges: [
-      {
-        icon: ShieldCheck,
-        titleAr: 'دجاج مصري طبيعي',
-        titleEn: 'Egyptian Chicken',
-        subAr: 'بروتين حقيقي عالي الجودة',
-        subEn: 'Premium animal protein',
-        posClass: 'top-4 -start-2 md:-start-8',
-        depthZ: 95,
-      },
-      {
-        icon: Sparkles,
-        titleAr: 'بدون مكسبات طعم',
-        titleEn: 'No Artificial Flavors',
-        subAr: 'أكل نظيف يحافظ على صحتهم',
-        subEn: 'Clean & transparent nutrition',
-        posClass: 'top-16 -end-2 md:-end-8',
-        depthZ: 115,
-      },
-      {
-        icon: HeartHandshake,
-        titleAr: 'مشروع إطعام وطني',
-        titleEn: 'National Stray Feeder',
-        subAr: '٥٠,٠٠٠+ وجبة تم توزيعها',
-        subEn: '50k+ street meals donated',
-        posClass: 'bottom-20 -start-2 md:-start-6',
-        depthZ: 85,
-      },
-      {
-        icon: Truck,
-        titleAr: 'توصيل لجميع المحافظات',
-        titleEn: 'Nationwide Delivery',
-        subAr: 'شحن سريع ومباشر لباب بيتك',
-        subEn: 'Fast doorstep delivery',
-        posClass: 'bottom-6 -end-2 md:-end-6',
-        depthZ: 110,
-      },
-    ],
+    badges: HERO_BADGES,
   },
   cats: {
     mode: 'cats',
@@ -116,7 +117,7 @@ const PACKS: Record<WorldMode, PackData> = {
     subtitleEn: 'Real Chicken · 22% Protein · Renal Care',
     descAr: 'تركيبة غذائية متوازنة ومصممة خصيصاً لمناعة وصحة قطط مصر. دجاج حقيقي غني بالتورين والأوميجا وبدون أي مكسبات طعم صناعية.',
     descEn: 'Veterinary formula designed for the health and vitality of Egyptian cats. Real chicken, rich in taurine & omega, zero artificial flavors.',
-    image: '/brand/pouch-cats.png',
+    image: '/brand/hero-pets.png',
     accentColor: '#E84249', // baladi-red for cats
     glowColor: 'rgba(232, 66, 73, 0.45)',
     link: '/cats',
@@ -125,44 +126,7 @@ const PACKS: Record<WorldMode, PackData> = {
       { labelAr: 'الدهون الصحية', labelEn: 'Healthy Fats', valueAr: '١٠٪', valueEn: '10%' },
       { labelAr: 'أوميجا ٣ و ٦', labelEn: 'Omega 3 & 6', valueAr: 'متوازن', valueEn: 'Balanced' },
     ],
-    badges: [
-      {
-        icon: ShieldCheck,
-        titleAr: 'بروتين نقي ٢٢٪',
-        titleEn: '22% Pure Protein',
-        subAr: 'دجاج مصري طبيعي',
-        subEn: 'Natural Egyptian chicken',
-        posClass: 'top-4 -start-2 md:-start-8',
-        depthZ: 95,
-      },
-      {
-        icon: Sparkles,
-        titleAr: '٠٪ مكسبات طعم',
-        titleEn: '0% Artificial Additives',
-        subAr: 'آمن وصحي على الكلى',
-        subEn: 'Safe for kidneys & gut',
-        posClass: 'top-16 -end-2 md:-end-8',
-        depthZ: 115,
-      },
-      {
-        icon: HeartHandshake,
-        titleAr: 'إطعام قطط الشارع',
-        titleEn: 'Street Feeding Impact',
-        subAr: 'وجبة مجانية مع كل كيس',
-        subEn: 'Free meal per bag sold',
-        posClass: 'bottom-20 -start-2 md:-start-6',
-        depthZ: 85,
-      },
-      {
-        icon: Award,
-        titleAr: 'تورين وفيتامينات',
-        titleEn: 'Taurine & Vitamins',
-        subAr: 'لصحة القلب والنظر',
-        subEn: 'Heart & vision support',
-        posClass: 'bottom-6 -end-2 md:-end-6',
-        depthZ: 110,
-      },
-    ],
+    badges: HERO_BADGES,
   },
   dogs: {
     mode: 'dogs',
@@ -174,7 +138,7 @@ const PACKS: Record<WorldMode, PackData> = {
     subtitleEn: 'High Energy · Strong Bones · Easy Digest',
     descAr: 'وجبة متكاملة لكلاب الشارع والبيوت في مصر. غنية بالكالسيوم، الفوسفور، والبروتينات لبناء عضلات قوية ومناعة حديدية ضد الأمراض.',
     descEn: 'Complete daily meal for Egyptian dogs. Packed with calcium, phosphorus, and essential proteins for strong bones and unbreakable immunity.',
-    image: '/brand/pouch-dogs.png',
+    image: '/brand/hero-pets.png',
     accentColor: '#1E996C', // baladi-green for dogs
     glowColor: 'rgba(30, 153, 108, 0.45)',
     link: '/dogs',
@@ -183,44 +147,7 @@ const PACKS: Record<WorldMode, PackData> = {
       { labelAr: 'كالسيوم وفوسفور', labelEn: 'Calcium & Phos', valueAr: 'مثالي', valueEn: 'Optimal' },
       { labelAr: 'ألياف للهضم', labelEn: 'Digestive Fibers', valueAr: 'متوازن', valueEn: 'Balanced' },
     ],
-    badges: [
-      {
-        icon: ShieldCheck,
-        titleAr: 'بروتين حيواني متوازن',
-        titleEn: 'Optimal Protein',
-        subAr: 'لبناء عضلات ونشاط',
-        subEn: 'Muscle & energy boost',
-        posClass: 'top-4 -start-2 md:-start-8',
-        depthZ: 95,
-      },
-      {
-        icon: Flame,
-        titleAr: 'طاقة ومناعة قوية',
-        titleEn: 'Immunity & Energy',
-        subAr: 'فيتامينات أ، د، هـ',
-        subEn: 'Vitamins A, D & E',
-        posClass: 'top-16 -end-2 md:-end-8',
-        depthZ: 115,
-      },
-      {
-        icon: HeartHandshake,
-        titleAr: 'إطعام كلاب الشارع',
-        titleEn: 'Street Feeding Impact',
-        subAr: 'وجبة مقابل كل كيس',
-        subEn: 'Every bag feeds a stray',
-        posClass: 'bottom-20 -start-2 md:-start-6',
-        depthZ: 85,
-      },
-      {
-        icon: Award,
-        titleAr: 'صحة العظام والأسنان',
-        titleEn: 'Bone & Dental Health',
-        subAr: 'نسب كالسيوم مدروسة',
-        subEn: 'Lab-verified calcium',
-        posClass: 'bottom-6 -end-2 md:-end-6',
-        depthZ: 110,
-      },
-    ],
+    badges: HERO_BADGES,
   },
 };
 
@@ -511,7 +438,7 @@ export default function Baladi3DHero() {
             <div className="relative flex h-[460px] sm:h-[520px] md:h-[580px] w-full max-w-[580px] items-center justify-center select-none">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`pouch-${mode}`}
+                  key="hero-pets"
                   initial={{ opacity: 0, scale: 0.94, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: -10 }}
@@ -519,13 +446,7 @@ export default function Baladi3DHero() {
                   className="relative flex h-full w-full items-center justify-center"
                 >
                   <img
-                    src={
-                      mode === 'both'
-                        ? '/brand/pouch-duo.png'
-                        : mode === 'cats'
-                        ? '/brand/pouch-cats.png'
-                        : '/brand/pouch-dogs.png'
-                    }
+                    src="/brand/hero-pets.png"
                     alt={isRtl ? activePack.nameAr : activePack.nameEn}
                     className="max-h-[420px] sm:max-h-[480px] md:max-h-[530px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(35,37,79,0.20)] select-none transition-transform duration-300 hover:scale-[1.02]"
                     draggable={false}
@@ -538,7 +459,7 @@ export default function Baladi3DHero() {
             {/* FLOATING HOLOGRAPHIC BADGES */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={`badges-${activePack.mode}`}
+                key="hero-badges"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
