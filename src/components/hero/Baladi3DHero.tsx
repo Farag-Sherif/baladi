@@ -50,14 +50,14 @@ interface PackData {
 const PACKS: Record<WorldMode, PackData> = {
   both: {
     mode: 'both',
-    tagAr: 'طعام جاف كامل للقطط والكلاب',
-    tagEn: 'COMPLETE DRY FOOD FOR CATS & DOGS',
+    tagAr: 'طعام متكامل للقطط والكلاب',
+    tagEn: 'Complete Food for Cats & Dogs',
     nameAr: 'تشكيلة بلدي المتكاملة',
     nameEn: 'Baladi Duo Nutrition',
-    subtitleAr: 'اللى بياكل صح.. بيعيش أحسن',
-    subtitleEn: 'Well fed lives a better life',
-    descAr: 'تغذية مصرية ١٠٠٪ متكاملة للقطط والكلاب البلدي — دجاج حقيقي، فيتامينات ومعادن أساسية، وبدون أي مكسبات طعم صناعية. جودة تثق فيها وسعر في متناول اليد.',
-    descEn: '100% Egyptian complete pet food for Baladi cats and dogs — real chicken, essential vitamins & minerals, zero artificial additives. Accessible premium quality.',
+    subtitleAr: 'الجودة أولاً.. لتغذية أفضل دائماً.',
+    subtitleEn: 'Quality First. Better Nutrition, Every Day.',
+    descAr: 'في بلدي، نواصل دعم الحيوانات الأليفة من خلال تقديم منتجات عالية الجودة، وفق معايير عالمية ومواصفات غذائية قياسية، وبأسعار مناسبة، لنساهم في توفير تغذية أفضل لهم كل يوم.',
+    descEn: 'At Baladi, we remain committed to supporting pets through high-quality products that meet international standards and established nutritional specifications, at accessible prices, contributing to better everyday nutrition.',
     image: '/brand/pouch-duo.png',
     accentColor: '#FBBB21', // baladi-yellow
     glowColor: 'rgba(251, 187, 33, 0.45)',
@@ -402,7 +402,7 @@ export default function Baladi3DHero() {
                 transition={{ duration: 0.3 }}
                 className="text-[clamp(2.1rem,4.4vw,3.6rem)] font-black text-ink leading-[1.25]"
               >
-                {isRtl ? 'اللى بياكل صح.. بيعيش أحسن' : 'Well fed lives a better life.'}
+                {isRtl ? 'الجودة أولاً.. لتغذية أفضل دائماً.' : 'Quality First. Better Nutrition, Every Day.'}
               </motion.h1>
             </div>
 

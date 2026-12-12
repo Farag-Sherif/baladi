@@ -20,7 +20,6 @@ import { GhostAnimal, Thunder } from '../components/brand/Ornaments2';
 export default function Home() {
   const { t, lang } = useLang();
   const products = useStorefront((s) => s.products);
-  const categories = useStorefront((s) => s.categories);
   const story = useStorefront((s) => s.story);
   const settings = useStorefront((s) => s.settings);
   const isLoadingCatalog = useStorefront((s) => s.isLoadingCatalog);
@@ -40,14 +39,8 @@ export default function Home() {
             <div>
               <p className="t-eyebrow text-baladi-red">{t('قسمين بس', 'TWO WORLDS')}</p>
               <h2 className="t-display mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">
-                {t('اختار', 'Pick your')} <span className="text-baladi-red">{t('عالمك', 'world')}</span>
+                {t('اختَر', 'Choose Your')} <span className="text-baladi-red">{t('عالم أليفك', "Pet's World")}</span>
               </h2>
-              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-ink/80">
-                {t(
-                  'الموقع مقسوم لعالمين واضحين: القطط والكلاب. جوه كل عالم، أقسام المنتجات ونوع الأكل.',
-                  'The store is split into two clear worlds: cats and dogs. Inside each, product families and food types.'
-                )}
-              </p>
             </div>
             <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-ink/70">
               <Package className="h-4 w-4 text-baladi-red" />
@@ -64,8 +57,6 @@ export default function Home() {
             {(['cats', 'dogs'] as const).map((key, idx) => {
               const s = SPECIES[key];
               const isCat = key === 'cats';
-              const worldCategories = categories.filter((c) => c.species === s.apiSpecies);
-              const worldProducts = products.filter((p) => p.species === s.apiSpecies);
               return (
                 <Reveal key={key} delay={idx * 0.08}>
                   <Tilt3D strength={7}>
@@ -93,16 +84,10 @@ export default function Home() {
                           </div>
                           <DiamondBadge size={38} ink="#23254F" accent="#FBBB21" dot="#FBF6EE" />
                         </div>
-                        <p className="mt-4 max-w-[30ch] text-[14.5px] font-medium leading-relaxed text-white/95">{s.intro[lang]}</p>
                         <div className="mt-auto pt-8">
                           <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-5 py-3 text-[13px] font-black text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-ink">
-                            {t('ادخل عالم', 'Enter the')} {s.name[lang]} <ArrowUpRight className="h-4 w-4" />
+                            {t('شاهد المزيد', 'See More')} <ArrowUpRight className="h-4 w-4" />
                           </span>
-                          <p className="mt-3 text-[11.5px] font-black uppercase tracking-[0.18em] text-white/85">
-                            {worldCategories.length > 0 || worldProducts.length > 0
-                              ? `${worldCategories.length} ${t('أقسام', 'categories')} · ${worldProducts.length} ${t('منتج', 'products')}`
-                              : t('تغذية متوازنة يومياً', 'Balanced daily nutrition')}
-                          </p>
                         </div>
                       </div>
                     </Link>
@@ -179,7 +164,7 @@ export default function Home() {
           <Reveal className="mb-10 flex items-end justify-between gap-4">
             <div>
               <p className="t-eyebrow text-baladi-red">{t('المميزة', 'FEATURED')}</p>
-              <h2 className="t-display mt-3 text-[clamp(1.9rem,4.2vw,3.2rem)] text-ink">{t('اللى الناس بتشتريه', 'What people buy')}</h2>
+              <h2 className="t-display mt-3 text-[clamp(1.9rem,4.2vw,3.2rem)] text-ink">{t('الأكثر مبيعًا', 'BEST SELLERS')}</h2>
             </div>
             <Link to="/cats" className="hidden text-[12.5px] font-black uppercase tracking-[0.16em] text-ink/75 hover:text-ink md:block">
               {t('كل المنتجات', 'All products')} <span className="inline-block rtl:rotate-180">→</span>
