@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Minus, Plus, ShoppingBag, Trash2, Truck, ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { useCart, cartCount } from '../store/cart';
 import { useStorefront } from '../store/storefront';
 import { getProductFallbackImage, resolveProductImage } from '../lib/api';
@@ -10,26 +9,13 @@ import { ZigZagBand, BaladiCatEmblem, BaladiDogEmblem } from '../components/bran
 
 export default function CartPage() {
   const { items, subtotal, isSyncing, error, clearError, setQty, remove, clear } = useCart();
-  const governorates = useStorefront((s) => s.governorates);
   const settings = useStorefront((s) => s.settings);
   const catalogProducts = useStorefront((s) => s.products);
   const { t, lang } = useLang();
   const isRtl = lang === 'ar';
 
-  const [govId, setGovId] = useState<number>(0);
-
-  useEffect(() => {
-    if (!govId && governorates.length > 0) {
-      setGovId(governorates[0].id);
-    }
-  }, [governorates, govId]);
-
-  const selectedGov = governorates.find((g) => g.id === govId) ?? governorates[0];
   const freeThreshold = settings?.free_shipping_threshold ?? 0;
-  const isFreeShipping = freeThreshold > 0 && subtotal >= freeThreshold;
-  const shipping =
-    items.length && selectedGov ? (isFreeShipping ? 0 : selectedGov.shipping_cost) : 0;
-  const total = subtotal + shipping;
+  const total = subtotal;
   const count = cartCount(items);
 
   return (
@@ -181,12 +167,6 @@ export default function CartPage() {
                   <span>{t('المجموع', 'Subtotal')}</span>
                   <span>{egp(subtotal, lang)}</span>
                 </div>
-                <div className="flex justify-between text-ink/80">
-                  <span>{t('الشحن التقديري', 'Estimated Shipping')}</span>
-                  <span className={isFreeShipping ? 'text-baladi-green font-black' : ''}>
-                    {isFreeShipping ? t('مجاني', 'Free') : egp(shipping, lang)}
-                  </span>
-                </div>
               </div>
 
               {freeThreshold > 0 && subtotal < freeThreshold && (
@@ -196,25 +176,6 @@ export default function CartPage() {
                     `Add ${egp(freeThreshold - subtotal, lang)} more for free shipping!`
                   )}
                 </p>
-              )}
-
-              {governorates.length > 0 && (
-                <>
-                  <label className="mt-5 block text-[11.5px] font-black uppercase tracking-[0.12em] text-ink/75">
-                    {t('اختر المحافظة لمعرفة الشحن', 'Select Governorate')}
-                  </label>
-                  <select
-                    value={selectedGov?.id ?? ''}
-                    onChange={(e) => setGovId(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border hairline bg-cream px-3 py-2.5 text-[13px] font-bold text-ink focus:outline-none focus:ring-2 focus:ring-baladi-yellow"
-                  >
-                    {governorates.map((g) => (
-                      <option key={g.id} value={g.id}>
-                        {lang === 'ar' ? g.name_ar || g.name : g.name_en || g.name} — {egp(g.shipping_cost, lang)}
-                      </option>
-                    ))}
-                  </select>
-                </>
               )}
 
               <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-[18px] font-black text-ink">

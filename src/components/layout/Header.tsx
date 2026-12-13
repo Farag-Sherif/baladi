@@ -33,8 +33,7 @@ export default function Header() {
 
   const links = [
     { to: '/', label: t('الرئيسية', 'Home') },
-    { to: '/cats', label: t('قطط', 'Cats') },
-    { to: '/dogs', label: t('كلاب', 'Dogs') },
+    { to: '/shop', label: t('المتجر', 'Shop') },
     { to: '/story', label: t('قصتنا', 'Our story') },
     { to: '/track', label: t('تتبع طلبك', 'Track order') },
     { to: '/cart', label: t('السلة', 'Cart') },
@@ -54,7 +53,7 @@ export default function Header() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            {links.slice(0, 5).map((l) => (
+            {links.slice(0, 4).map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}

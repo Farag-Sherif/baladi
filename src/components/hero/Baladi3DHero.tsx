@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   Star,
   Award,
+  ShoppingBag,
 } from 'lucide-react';
 import { useLang } from '../../lib/lang';
 import { Thunder } from '../brand/Ornaments2';
@@ -445,13 +446,118 @@ export default function Baladi3DHero() {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="relative flex h-full w-full items-center justify-center"
                 >
-                  <img
-                    src={activePack.image}
-                    alt={isRtl ? activePack.nameAr : activePack.nameEn}
-                    className="max-h-[420px] sm:max-h-[480px] md:max-h-[530px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(35,37,79,0.20)] select-none transition-transform duration-300 hover:scale-[1.02]"
-                    draggable={false}
-                    loading="eager"
-                  />
+                  <div className="relative inline-flex max-h-full max-w-full items-center justify-center">
+                    <img
+                      src={activePack.image}
+                      alt={isRtl ? activePack.nameAr : activePack.nameEn}
+                      className="max-h-[420px] sm:max-h-[480px] md:max-h-[530px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(35,37,79,0.20)] select-none transition-transform duration-300 hover:scale-[1.02]"
+                      draggable={false}
+                      loading="eager"
+                    />
+
+                    {/* Speech-bubble Shop popups anchored to the pets */}
+                    {mode === 'both' && (
+                      <>
+                        {/* Dog popup (left side of hero-pets.png) */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                          animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+                          transition={{
+                            opacity: { duration: 0.3, delay: 0.12 },
+                            scale: { duration: 0.3, delay: 0.12 },
+                            y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+                          }}
+                          className="absolute left-[2%] top-[2%] sm:left-[4%] sm:top-[3%] z-20"
+                        >
+                          <Link
+                            to="/shop"
+                            className="group relative inline-flex items-center gap-1.5 rounded-full border-2 border-baladi-green bg-white px-3.5 py-1.5 text-[12px] sm:text-[13px] font-black text-ink shadow-[0_12px_24px_-6px_rgba(30,153,108,0.35)] transition-transform hover:scale-105 hover:bg-baladi-green hover:text-white"
+                          >
+                            <ShoppingBag className="h-3.5 w-3.5 text-baladi-green transition-colors group-hover:text-white" />
+                            <span>{t('المتجر', 'Shop')}</span>
+                            <span
+                              aria-hidden="true"
+                              className="absolute -bottom-[7px] right-4 h-3 w-3 rotate-45 border-b-2 border-r-2 border-baladi-green bg-white transition-colors group-hover:bg-baladi-green"
+                            />
+                          </Link>
+                        </motion.div>
+
+                        {/* Cat popup (right side of hero-pets.png) */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                          animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+                          transition={{
+                            opacity: { duration: 0.3, delay: 0.18 },
+                            scale: { duration: 0.3, delay: 0.18 },
+                            y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
+                          }}
+                          className="absolute right-[2%] top-[8%] sm:right-[4%] sm:top-[9%] z-20"
+                        >
+                          <Link
+                            to="/shop"
+                            className="group relative inline-flex items-center gap-1.5 rounded-full border-2 border-baladi-red bg-white px-3.5 py-1.5 text-[12px] sm:text-[13px] font-black text-ink shadow-[0_12px_24px_-6px_rgba(232,66,73,0.35)] transition-transform hover:scale-105 hover:bg-baladi-red hover:text-white"
+                          >
+                            <ShoppingBag className="h-3.5 w-3.5 text-baladi-red transition-colors group-hover:text-white" />
+                            <span>{t('المتجر', 'Shop')}</span>
+                            <span
+                              aria-hidden="true"
+                              className="absolute -bottom-[7px] left-4 h-3 w-3 rotate-45 border-b-2 border-r-2 border-baladi-red bg-white transition-colors group-hover:bg-baladi-red"
+                            />
+                          </Link>
+                        </motion.div>
+                      </>
+                    )}
+
+                    {mode === 'cats' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                        animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+                        transition={{
+                          opacity: { duration: 0.3, delay: 0.12 },
+                          scale: { duration: 0.3, delay: 0.12 },
+                          y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+                        }}
+                        className="absolute left-[0%] top-[2%] sm:left-[2%] sm:top-[3%] z-20"
+                      >
+                        <Link
+                          to="/shop"
+                          className="group relative inline-flex items-center gap-1.5 rounded-full border-2 border-baladi-red bg-white px-4 py-1.5 text-[12.5px] sm:text-[13.5px] font-black text-ink shadow-[0_12px_24px_-6px_rgba(232,66,73,0.35)] transition-transform hover:scale-105 hover:bg-baladi-red hover:text-white"
+                        >
+                          <ShoppingBag className="h-3.5 w-3.5 text-baladi-red transition-colors group-hover:text-white" />
+                          <span>{t('المتجر', 'Shop')}</span>
+                          <span
+                            aria-hidden="true"
+                            className="absolute -bottom-[7px] right-4 h-3 w-3 rotate-45 border-b-2 border-r-2 border-baladi-red bg-white transition-colors group-hover:bg-baladi-red"
+                          />
+                        </Link>
+                      </motion.div>
+                    )}
+
+                    {mode === 'dogs' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                        animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+                        transition={{
+                          opacity: { duration: 0.3, delay: 0.12 },
+                          scale: { duration: 0.3, delay: 0.12 },
+                          y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
+                        }}
+                        className="absolute left-1/2 -top-11 -translate-x-1/2 sm:-top-12 z-20"
+                      >
+                        <Link
+                          to="/shop"
+                          className="group relative inline-flex items-center gap-1.5 rounded-full border-2 border-baladi-green bg-white px-4 py-1.5 text-[12.5px] sm:text-[13.5px] font-black text-ink shadow-[0_12px_24px_-6px_rgba(30,153,108,0.35)] transition-transform hover:scale-105 hover:bg-baladi-green hover:text-white"
+                        >
+                          <ShoppingBag className="h-3.5 w-3.5 text-baladi-green transition-colors group-hover:text-white" />
+                          <span>{t('المتجر', 'Shop')}</span>
+                          <span
+                            aria-hidden="true"
+                            className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-baladi-green bg-white transition-colors group-hover:bg-baladi-green"
+                          />
+                        </Link>
+                      </motion.div>
+                    )}
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>

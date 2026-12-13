@@ -17,6 +17,7 @@ function AppSuspenseFallback() {
 }
 
 const Home = lazy(() => import('./pages/Home'));
+const ShopPage = lazy(() => import('./pages/ShopPage'));
 const World = lazy(() => import('./pages/World'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<ShopPage />} />
               <Route path="/cats" element={<World species="cats" />} />
               <Route path="/cats/:sub" element={<World species="cats" />} />
               <Route path="/dogs" element={<World species="dogs" />} />
