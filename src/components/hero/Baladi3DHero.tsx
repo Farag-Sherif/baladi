@@ -467,7 +467,7 @@ export default function Baladi3DHero() {
                             scale: { duration: 0.3, delay: 0.12 },
                             y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
                           }}
-                          className="absolute left-[2%] top-[2%] sm:left-[4%] sm:top-[3%] z-20"
+                          className="absolute left-[0%] top-[36%] sm:left-[2%] sm:top-[38%] z-20"
                         >
                           <Link
                             to="/shop"
@@ -491,7 +491,7 @@ export default function Baladi3DHero() {
                             scale: { duration: 0.3, delay: 0.18 },
                             y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
                           }}
-                          className="absolute right-[2%] top-[8%] sm:right-[4%] sm:top-[9%] z-20"
+                          className="absolute right-[0%] top-[40%] sm:right-[2%] sm:top-[42%] z-20"
                         >
                           <Link
                             to="/shop"
@@ -517,7 +517,7 @@ export default function Baladi3DHero() {
                           scale: { duration: 0.3, delay: 0.12 },
                           y: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
                         }}
-                        className="absolute left-[0%] top-[2%] sm:left-[2%] sm:top-[3%] z-20"
+                        className="absolute left-[0%] top-[36%] sm:left-[2%] sm:top-[38%] z-20"
                       >
                         <Link
                           to="/shop"
