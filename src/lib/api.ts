@@ -3,7 +3,7 @@ import type { Lang } from './lang';
 const rawEnvBaseUrl = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
   ?.VITE_API_BASE_URL;
 
-export const API_BASE_URL = (rawEnvBaseUrl || 'https://admin.baladipets.com').replace(/\/+$/, '');
+export const API_BASE_URL = (rawEnvBaseUrl || 'https://admin.baladipets.com/api/v1').replace(/\/+$/, '');
 
 export const TOKEN_STORAGE_KEY = 'baladi-api-token';
 export const CART_TOKEN_STORAGE_KEY = 'baladi-cart-token';
