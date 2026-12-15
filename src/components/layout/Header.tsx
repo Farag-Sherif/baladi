@@ -40,6 +40,7 @@ export default function Header() {
   ];
 
   return (
+    <>
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-40 bg-white/95 text-ink backdrop-blur-xl transition-all duration-300',
@@ -161,8 +162,9 @@ export default function Header() {
         </div>
       </div>
       <ZigZagBand height={10} color="#E84249" />
+    </header>
 
-      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {menu && (
         <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm lg:hidden" onClick={() => setMenu(false)}>
@@ -263,6 +265,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
